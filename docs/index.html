@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shortlink API — Swagger UI</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #fafafa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Noto Sans KR", sans-serif;
+      }
+
+      .top-banner {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid #1e293b;
+      }
+
+      .top-banner__title {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .top-banner__subtitle {
+        font-size: 13px;
+        color: #cbd5e1;
+        margin-top: 2px;
+      }
+
+      .top-banner__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .top-banner__link {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .top-banner__link:hover {
+        background: #334155;
+        border-color: #475569;
+      }
+
+      .swagger-ui .topbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-banner">
+      <div>
+        <div class="top-banner__title">Shortlink API Documentation (OpenAPI 3.1)</div>
+        <div class="top-banner__subtitle">
+          GitHub Actions로 자동 생성·배포되는 문서입니다. 로컬에서 <code>cargo run</code> 실행 시 <code>http://localhost:3000/swagger-ui</code>에서 바로 테스트할 수 있습니다.
+        </div>
+      </div>
+      <nav class="top-banner__links">
+        <a class="top-banner__link" href="./openapi.json" target="_blank" rel="noopener noreferrer">
+          openapi.json
+        </a>
+        <a
+          class="top-banner__link"
+          href="https://github.com/hankh-dev/shortlink"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Repository
+        </a>
+      </nav>
+    </header>
+
+    <div id="swagger-ui"></div>
+
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        window.ui = SwaggerUIBundle({
+          url: "./openapi.json",
+          dom_id: "#swagger-ui",
+          deepLinking: true,
+          displayRequestDuration: true,
+          filter: true,
+          docExpansion: "list",
+          defaultModelsExpandDepth: 1,
+          presets: [
+            SwaggerUIBundle.presets.apis,
+            SwaggerUIStandalonePreset,
+          ],
+          layout: "StandaloneLayout",
+        });
+      });
+    </script>
+  </body>
+</html>
